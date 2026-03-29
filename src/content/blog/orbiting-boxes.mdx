@@ -1,0 +1,30 @@
+---
+layout: ../../layouts/BlogPostLayout.astro
+title: "Orbiting Boxes Scene"
+slug: "orbiting-boxes"
+date: "2026-03-26"
+description: "A legacy Babylon scene with three boxes orbiting a central point over a clean blue-tinted ground."
+tags: ["babylonjs", "animation", "legacy", "scene"]
+cover: "/uploads/orbiting-boxes.svg"
+renderer: "legacy"
+scene: "../../lib/scenes/legacy/orbitingBoxes.js"
+draft: false
+author: "Admin"
+---
+
+import BabylonLegacyCanvas from "../../components/BabylonLegacyCanvas.astro";
+
+This demo shows that the legacy adapter is not limited to static meshes. We can keep Babylon Playground-style globals and still run a small animation loop directly inside the article.
+
+<BabylonLegacyCanvas sceneModule={frontmatter.scene} />
+
+## What this scene demonstrates
+
+- an `ArcRotateCamera` for quick orbit controls
+- a hemispheric light with a bright editorial look
+- three blue boxes animated around a center point
+- a simple ground plane that keeps the scene readable
+
+## Why this matters
+
+For tutorial content, little animated scenes often explain ideas faster than screenshots. The runtime keeps that convenient while leaving scene logic inside a separate module file.

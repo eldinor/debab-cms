@@ -1,0 +1,19 @@
+---
+import { getCollection, render } from "astro:content";
+import type { GetStaticPaths } from "astro";
+
+export const getStaticPaths = (async () => {
+  const pages = await getCollection("pages", ({ data }) => !data.draft);
+  return pages
+    .filter((page) => page.slug !== "home")
+    .map((page) => ({
+      params: { slug: page.slug },
+      props: { page }
+    }));
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const { Content } = await render(page);
+---
+
+<Content />

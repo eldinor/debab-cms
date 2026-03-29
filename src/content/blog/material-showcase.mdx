@@ -1,0 +1,29 @@
+---
+layout: ../../layouts/BlogPostLayout.astro
+title: "Material Showcase Spheres"
+slug: "material-showcase"
+date: "2026-03-27"
+description: "A minimal Babylon material study using three spheres, two light sources, and a bright editorial stage."
+tags: ["babylonjs", "materials", "lighting", "legacy"]
+cover: "/uploads/material-showcase.svg"
+renderer: "legacy"
+scene: "../../lib/scenes/legacy/materialShowcase.js"
+draft: false
+author: "Admin"
+---
+
+import BabylonLegacyCanvas from "../../components/BabylonLegacyCanvas.astro";
+
+This example is a compact material study. It uses a hemispheric light and a point light so the spheres read clearly, even in a light UI around the canvas.
+
+<BabylonLegacyCanvas sceneModule={frontmatter.scene} />
+
+## What to look at
+
+- how each sphere color reacts to the same lighting setup
+- how a brighter point light gives the scene more depth
+- how the light background keeps the demo consistent with the site design
+
+## Authoring note
+
+This is the kind of example that works well for CMS-driven publishing: the content editor writes the explanation, and the scene file stays small and easy for a developer to maintain.

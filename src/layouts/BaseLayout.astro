@@ -1,0 +1,111 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Babylon Legacy Lab",
+  description = "Astro, MDX, Decap CMS, and Babylon.js playground-compatible demos."
+} = Astro.props;
+
+const navItems = [
+  { href: "/platform", label: "Platform" },
+  { href: "/demos", label: "Demos" },
+  { href: "/blog", label: "Blog" },
+  { href: "/about", label: "About" }
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body class="bg-white text-slate-900 antialiased">
+    <header class="border-b border-slate-200 bg-white">
+      <div class="border-b border-slate-100 bg-slate-50">
+        <div class="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-2 text-xs text-slate-600 lg:px-6">
+          <p>Babylon.js publishing platform with inline demos and CMS-backed content.</p>
+          <a class="font-medium text-blue-700 hover:text-blue-800" href="/platform">See platform overview</a>
+        </div>
+      </div>
+      <nav class="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-6 px-4 py-4 lg:px-6">
+        <a class="flex items-center gap-3 text-sm font-semibold tracking-tight text-slate-900" href="/">
+          <span class="flex h-10 w-10 items-center justify-center border border-blue-700 bg-blue-700 text-base font-bold text-white">B</span>
+          <span>Babylon Legacy Lab</span>
+        </a>
+        <button
+          aria-controls="mobile-nav"
+          aria-expanded="false"
+          class="inline-flex items-center border border-slate-300 p-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 lg:hidden"
+          data-mobile-nav-toggle
+          type="button"
+        >
+          <span class="sr-only">Open main menu</span>
+          <svg class="h-5 w-5" aria-hidden="true" fill="none" viewBox="0 0 17 14" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 1h15M1 7h15M1 13h15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+        </button>
+        <div class="hidden items-center gap-8 text-sm font-medium text-slate-600 lg:flex">
+          {navItems.map((item) => (
+            <a class="hover:text-blue-700" href={item.href}>{item.label}</a>
+          ))}
+        </div>
+        <div class="flex items-center gap-3">
+          <a class="hidden text-sm font-medium text-slate-600 hover:text-blue-700 sm:inline-flex" href="/admin">CMS</a>
+          <a
+            class="inline-flex items-center justify-center border border-blue-700 bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800"
+            href="/blog/babylon-basic-scene/"
+          >
+            Open Demo
+          </a>
+        </div>
+        <div class="hidden w-full border-t border-slate-200 pt-4 lg:hidden" id="mobile-nav">
+          <div class="flex flex-col gap-3 text-sm font-medium text-slate-600">
+            {navItems.map((item) => (
+              <a class="hover:text-blue-700" href={item.href}>{item.label}</a>
+            ))}
+            <a class="hover:text-blue-700" href="/admin">CMS</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main class="mx-auto w-full max-w-7xl px-4 py-8 lg:px-6 lg:py-10">
+      <slot />
+    </main>
+    <footer class="border-t border-slate-200 bg-white">
+      <div class="mx-auto flex w-full max-w-7xl flex-col justify-between gap-6 px-4 py-8 text-sm text-slate-500 lg:flex-row lg:px-6">
+        <div>
+          <p class="mb-2 text-sm font-semibold text-slate-900">Babylon Legacy Lab</p>
+          <p class="max-w-xl">
+            Astro publishing, Decap editing, and Babylon.js demos without iframe baggage.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-5">
+          <a class="hover:text-blue-700" href="/platform">Platform</a>
+          <a class="hover:text-blue-700" href="/demos">Demos</a>
+          <a class="hover:text-blue-700" href="/blog">Blog</a>
+          <a class="hover:text-blue-700" href="/admin">Admin</a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const toggle = document.querySelector("[data-mobile-nav-toggle]");
+      const menu = document.getElementById("mobile-nav");
+
+      if (toggle instanceof HTMLButtonElement && menu instanceof HTMLElement) {
+        toggle.addEventListener("click", () => {
+          const isExpanded = toggle.getAttribute("aria-expanded") === "true";
+          toggle.setAttribute("aria-expanded", isExpanded ? "false" : "true");
+          menu.classList.toggle("hidden", isExpanded);
+        });
+      }
+    </script>
+  </body>
+</html>

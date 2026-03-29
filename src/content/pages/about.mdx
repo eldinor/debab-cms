@@ -1,0 +1,39 @@
+---
+layout: ../../layouts/PageLayout.astro
+title: "About"
+slug: "about"
+description: "Why this Babylon.js site is built as a small content platform instead of a plain demo blog."
+draft: false
+---
+
+Babylon Legacy Lab is an Astro-based publishing platform for Babylon.js demos, tutorials, and supporting editorial content. The goal is simple: keep legacy Babylon Playground-style examples usable, while giving the surrounding site a cleaner content and CMS workflow.
+
+## What makes this different
+
+- Babylon demos render inline in the article instead of inside an iframe
+- editors can manage posts and pages through Decap CMS
+- scene logic stays in dedicated files, so executable code is not mixed into editorial forms by default
+- the architecture leaves room for a future modern Babylon module renderer
+
+## How the workflow is split
+
+### For editors
+
+Editors create and update MDX-backed entries through `/admin`, fill out metadata, and publish content changes through the Git-backed CMS flow.
+
+### For developers
+
+Developers add Babylon scene modules in `src/lib/scenes/legacy`, keep the code close to its original Playground form, and connect those files to posts through frontmatter.
+
+## Why legacy support matters
+
+There is a huge amount of useful Babylon knowledge already written in the older Playground style. Rewriting every example into a modern module system before it can be published would add friction and slow down publishing. This project deliberately starts from compatibility first.
+
+## What comes next
+
+The current direction is a content platform with:
+
+- richer demo galleries
+- stronger visual storytelling around Babylon scenes
+- more CMS-managed landing pages
+- an eventual modern rendering path for new examples
