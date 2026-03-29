@@ -3,7 +3,7 @@
 ## Before pushing the repository
 
 - Confirm `.gitignore` is present so `node_modules`, `dist`, and `.astro` are not committed.
-- Review `public/admin/config.yml` and replace placeholder/backend values with your real publishing setup.
+- Review `public/admin/config.yml` and confirm the GitHub backend values are correct for `eldinor/debab-cms`.
 - Decide how Decap CMS will authenticate:
   - GitHub backend with OAuth for production
   - `local_backend: true` for local-only editing during development
@@ -22,8 +22,9 @@ npm run build
 
 ## CMS-specific follow-up
 
-- If using GitHub auth, switch `backend.name` from `git-gateway` to `github`.
-- Set the real repo value in `public/admin/config.yml`.
+- `public/admin/config.yml` is already pointed at `eldinor/debab-cms`.
+- `local_backend: true` is enabled for localhost editing.
+- For local CMS editing, run `npm run cms:proxy` and `npm run dev` together.
 - Configure GitHub OAuth before expecting `/admin/` login to work in production.
 
 ## Deployment reminder
